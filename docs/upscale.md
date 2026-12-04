@@ -34,7 +34,7 @@ Ce rechargement dimensionne le graphe sur le canvas caché de 4×4 du moteur, pu
 
 ## Moteur
 
-`@naanouff/w3dts-core` 0.0.37. Rien n’est ajouté au paquet : `registerResource`, `addPassConfig`, `getPasses` et `reloadGameRenderGraph` sont déjà publics.
+`@naanouff/w3dts-core` 0.0.38. Rien n’est ajouté au paquet : `registerResource`, `addPassConfig`, `getPasses` et `reloadGameRenderGraph` sont déjà publics.
 
 ## Suite playtest
 

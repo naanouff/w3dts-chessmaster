@@ -2,9 +2,11 @@
 
 ## Prérequis
 
-- Node.js 22 ou plus récent
+- Node.js 22 ou plus récent (Electron 45 exige `>=22.12`)
 - pnpm
 - Un GPU qui expose **WebGPU** (Direct3D 12 sous Windows). L’application n’active pas `--enable-unsafe-webgpu`.
+
+Mise à jour des paquets moteur et toolchain (w3dts `0.0.38`, Vite 8, Electron 45, TypeScript 6) : [CHESS-B30](sprints/CHESS-B30.md). TypeScript 7 reste hors scope tant que TypeDoc ne le prend pas.
 
 ## Scripts
 
