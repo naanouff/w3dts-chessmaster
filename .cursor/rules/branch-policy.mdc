@@ -11,8 +11,6 @@ Avant **toute** création de branche ou de PR vers `develop` :
 2. **Interdit** comme préfixe / tête de PR vers `develop` : `docs/`, `chore/`, `ci/`, `refactor/`, `hotfix/`, `release/`, ou tout autre préfixe.
 3. Doc-only, sprint closure, règles Cursor → toujours `feature/<slug>`, pas `docs/…`.
 4. Release : uniquement `develop` → `main` (si le dépôt suit ce flux).
-5. Vérifier le nom **avant** `git push` / `gh pr create`.
-
-Si ce dépôt dispose d’un workflow CI `branch-policy.yml`, le respecter. Sinon appliquer la même convention et brancher un tel workflow si une CI est présente.
+5. Vérifier le nom **avant** `git push` / `gh pr create`. Workflow : [`.github/workflows/branch-policy.yml`](../../.github/workflows/branch-policy.yml).
 
 Si une branche hors modèle existe déjà : la renommer (`git branch -m feature/<slug>`), pousser, fermer l’ancienne PR, en ouvrir une nouvelle.
