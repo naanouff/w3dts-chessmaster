@@ -34,11 +34,11 @@ jobs:
               ;;
             develop)
               case "${HEAD}" in
-                feature/*|fix/*)
+                feature/*|fix/*|dependabot/*)
                   echo "OK: work PR ${HEAD} → develop"
                   ;;
                 *)
-                  echo "::error::PRs into develop must come from feature/* or fix/*. Got head='${HEAD}'."
+                  echo "::error::PRs into develop must come from feature/*, fix/*, or dependabot/*. Got head='${HEAD}'."
                   exit 1
                   ;;
               esac

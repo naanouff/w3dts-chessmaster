@@ -125,4 +125,45 @@ describe('ChessMatch', () => {
     expect(match.isStalemate()).toBe(false);
     expect(ChessMatch.starting().isInsufficientMaterial()).toBe(false);
   });
+
+  it('captures en passant when the FEN marks the ep square', () => {
+    const match = ChessMatch.fromFen('4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1');
+    expect(match.legalSquares('e5')).toEqual(expect.arrayContaining(['d6']));
+    const cap = match.tryMove('e5', 'd6');
+    expect(cap.ok).toBe(true);
+    if (cap.ok) {
+      expect(cap.capturedSquare).toBe('d5');
+    }
+    expect(match.pieceAt('d6')?.role).toBe('pawn');
+    expect(match.pieceAt('d5')).toBeNull();
+  });
+
+  it('detects checkmate and stalemate from reference FENs', () => {
+    const mate = ChessMatch.fromFen('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1');
+    expect(mate.isCheck()).toBe(true);
+    expect(mate.isCheckmate()).toBe(true);
+    expect(mate.isStalemate()).toBe(false);
+    expect(mate.isEnd()).toBe(true);
+
+    const stalemate = ChessMatch.fromFen('7k/5P2/6K1/8/8/8/8/8 b - - 0 1');
+    expect(stalemate.isCheck()).toBe(false);
+    expect(stalemate.isStalemate()).toBe(true);
+    expect(stalemate.isCheckmate()).toBe(false);
+    expect(stalemate.isEnd()).toBe(true);
+  });
+
+  it('only allows king moves under double check', () => {
+    const match = ChessMatch.fromFen('8/4k3/8/2B5/8/8/4R3/4K3 b - - 0 1');
+    expect(match.isCheck()).toBe(true);
+    const moves = match.legalMoves();
+    expect(moves.length).toBeGreaterThan(0);
+    expect(moves.every((m) => m.from === 'e7')).toBe(true);
+  });
+
+  it('refuses castling through a checked square', () => {
+    const match = ChessMatch.fromFen('r3k2r/8/8/8/8/5q2/8/R3K2R w KQkq - 0 1');
+    expect(match.isCheck()).toBe(false);
+    expect(match.legalSquares('e1')).not.toContain('g1');
+    expect(match.tryMove('e1', 'g1').ok).toBe(false);
+  });
 });

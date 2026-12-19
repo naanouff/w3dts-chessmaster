@@ -19,6 +19,7 @@
     "preview": "electron-vite preview",
     "dist": "pnpm build && electron-builder --win nsis --publish never",
     "test": "vitest --run",
+    "test:e2e": "pnpm build:web && playwright test -c e2e/playwright.config.ts",
     "docs": "typedoc",
     "bake:piece-textures": "node scripts/bake-piece-textures.mjs",
     "clean:set-props": "node scripts/clean-set-props.mjs",
@@ -45,6 +46,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

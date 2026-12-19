@@ -23,7 +23,7 @@ pnpm build:web
 
 `pnpm dist` produit l’installateur NSIS Windows. Avant le build, `pnpm prune:public` retire les GLB de pièces, les WebP hors contrat de densité et les props de scène aux paliers inutiles. Les props d’ambiance livrés sont dans `public/sets/` (`pnpm ship:set-props` après un `pnpm clean:set-props` local). Les cibles macOS et Linux sont déclarées, sans notarisation ni signature. Le numéro, la note et la release GitHub sont dans [Version](semver.md).
 
-`pnpm build:web` produit le rendu statique dans `out/renderer` (Vite, sans Electron). Sur `main` et `release/*`, la CI le déploie sur Vercel (projet `w3dts-chessmaster`) en plus de l’installeur NSIS. Secrets GitHub : `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, et `VERCEL_TOKEN` ([créer un token](https://vercel.com/account/tokens)). Sans `VERCEL_TOKEN`, le job `deploy-web` s’arrête sans erreur. `pnpm compress:audio` réencode les clips en Ogg Opus.
+`pnpm build:web` produit le rendu statique dans `out/renderer` (Vite, sans Electron). Projet Vercel `w3dts-chessmaster` : Vercel Git déploie `main` → `https://chessmaster.w3dts.com` et `develop` → `https://beta.chessmaster.w3dts.com` ([CHESS-B31](sprints/CHESS-B31.md)). L’installeur NSIS reste en CI sur `main` / `release/*`. `pnpm test:e2e` lance Playwright sur le build web (`?e2eShell=1` saute WebGPU). `pnpm compress:audio` réencode les clips en Ogg Opus.
 
 Le code source de ce client et les paquets moteur sont sous licence propriétaire. Voir [LICENSE](../LICENSE).
 

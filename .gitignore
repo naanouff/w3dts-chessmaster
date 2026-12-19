@@ -31,4 +31,7 @@ docs/raw_assets/**/*.aif
 docs/game-textures
 tmp/
 .vercel
+test-results/
+playwright-report/
+blob-report/
 
