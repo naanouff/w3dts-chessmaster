@@ -1,0 +1,17 @@
+---
+description: Dépôt produit — affichage 3D uniquement via le moteur w3dts
+alwaysApply: true
+---
+
+# Moteur w3dts uniquement
+
+Tout affichage 3D de ce dépôt produit passe par le moteur **w3dts** (paquets npm `@naanouff/w3dts-*` : `core`, viewer, editor, etc.). Cela couvre la prévisualisation live, les miniatures, les viewers et tout rendu de mesh, matériau, scène ou produit.
+
+Interdit comme moteur de rendu ou de prévisualisation :
+
+- Three.js, `@google/model-viewer`
+- Babylon.js, PlayCanvas, Filament, Unity, Godot, ou tout autre runtime 3D
+
+Ne pas ajouter ces dépendances. Ne pas étendre un appel existant. Quand un fichier qui les utilise est modifié, remplacer cet affichage par w3dts.
+
+Les bibliothèques hors rendu (React, API, base, images 2D) restent autorisées.

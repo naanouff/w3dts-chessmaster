@@ -1,0 +1,26 @@
+---
+description: Lint/Prettier verts avant commit, tests de comportement, pas de god files.
+alwaysApply: true
+---
+
+# Hygiène code (qualité)
+
+## Couverture / tests
+
+- Nouveau code / tickets : tests qui **assertent le comportement** ; pas de coverage gaming.
+- Viser une couverture élevée et **ne pas régresser** les tests existants.
+- Si ce dépôt a déjà un garde-fou CI de couverture (ex. ≥ 95 % lignes), le respecter ; sinon ne pas inventer de script absent.
+- Exceptions (shaders, bindings natifs, chemins GPU lourds) : documentées dans la PR + TODO avec owner — pas d’omission silencieuse.
+
+## Lint / Prettier
+
+- **Interdit** de committer avec des erreurs ESLint ou Prettier.
+- Avant commit / PR : lint (ou `lint:check` puis fix) vert sur les fichiers touchés ; ne pas contourner les hooks (`--no-verify` interdit sauf demande explicite humaine).
+- Si Prettier est branché via ESLint : un lint vert = format OK.
+
+## Pas de « god file »
+
+- Un fichier ne concentre **pas** des responsabilités sans lien (orchestration + IO + UI + domaine dans le même module).
+- Ne **pas agrandir** un monolithe existant : extraire, déléguer, découper avant d’ajouter de la logique.
+- Signal d’alarme : fichier production qui dépasse ~**500–800 lignes** de logique, ou plusieurs motifs « god » (état global, trop de dépendances, API fourre-tout) → splitter avant livraison.
+- Preuve de non-régression = lint + tests, pas une affirmation.

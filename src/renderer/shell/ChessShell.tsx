@@ -357,6 +357,10 @@ export default function ChessShell({ studioReady }: { studioReady: boolean }): R
     void window.chessMaster?.version().then((value) => {
       if (!cancelled && value) setAppVersion(value);
     });
+    const webVersion = import.meta.env.VITE_APP_VERSION;
+    if (!window.chessMaster && typeof webVersion === 'string' && webVersion) {
+      setAppVersion(webVersion);
+    }
     return () => {
       cancelled = true;
     };
@@ -1127,6 +1131,16 @@ export default function ChessShell({ studioReady }: { studioReady: boolean }): R
             <p>{endSentence(copy, end)}</p>
             <button type="button" className="primary" id="fin-see" data-primary onClick={() => setHideEnd(true)}>
               {copy.seeBoard}
+            </button>
+            <button
+              type="button"
+              className="ghost"
+              onClick={() => {
+                setHideEnd(true);
+                dispatch({ type: 'open-assistant' });
+              }}
+            >
+              {copy.analyze}
             </button>
             <button type="button" className="ghost" onClick={replayMatch}>
               {copy.replay}

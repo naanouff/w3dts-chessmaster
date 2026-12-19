@@ -41,6 +41,11 @@ function App(): ReactElement {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const e2eShell = new URLSearchParams(window.location.search).get('e2eShell') === '1';
+    if (e2eShell) {
+      setStudioReady(true);
+      return;
+    }
     let cancelled = false;
     void (async () => {
       try {

@@ -1,5 +1,14 @@
 /// <reference types="@webgpu/types" />
 
+interface ImportMetaEnv {
+  readonly VITE_APP_VERSION?: string;
+  readonly VITE_CHESS_RELAY_URL?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
+
 export interface CoachPublicSettings {
   provider: 'openai';
   baseUrl: string;

@@ -346,7 +346,7 @@ Le découpage est [CHESS-B16](sprints/CHESS-B16.md).
 
 La partie reprend les mêmes émetteurs que la revue, aux mêmes places, y compris en Fluide. Le salon, l’atelier et le club ont le feu, la poussière et le cigare. Le plateau, les pièces et la caméra ne bougent pas. Options ne gagne pas de bouton pour les couper.
 
-Le paquet est [`@naanouff/w3dts-particles@0.1.5`](https://www.npmjs.com/package/@naanouff/w3dts-particles), sur npmjs. Il dépend du core `0.0.37` et du logger `0.0.22`, déjà ceux du client. L’API est celle de la démo EmberFountain : `ParticleEmitterComponent`, `initializeParticleEmitters`, `createParticleSystem`. Les graphes viennent du catalogue du viewer (`fire-realistic`, `smoke-realistic`), avec `ParticleInstanceColorGraph` et les cartes `soft_ember` et `soft_smoke`. On ne rallonge pas `ember_particles.compute.wgsl` : le paquet compile le sien. La démo en lance 50 000. Ici chaque émetteur reste sous 400, sans ombre et sans collision.
+Le paquet est [`@naanouff/w3dts-particles@0.1.5`](https://www.npmjs.com/package/@naanouff/w3dts-particles), sur npmjs. Sur npm il pinne encore core `0.0.37` et logger `0.0.22` ; le client force un seul core `0.0.38` via `pnpm.overrides` ([CHESS-B30](sprints/CHESS-B30.md)). L’API est celle de la démo EmberFountain : `ParticleEmitterComponent`, `initializeParticleEmitters`, `createParticleSystem`. Les graphes viennent du catalogue du viewer (`fire-realistic`, `smoke-realistic`), avec `ParticleInstanceColorGraph` et les cartes `soft_ember` et `soft_smoke`. On ne rallonge pas `ember_particles.compute.wgsl` : le paquet compile le sien. La démo en lance 50 000. Ici chaque émetteur reste sous 400, sans ombre et sans collision.
 
 Trois lieux, hors du damier :
 
