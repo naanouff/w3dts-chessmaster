@@ -2,7 +2,7 @@
 
 L’alpha prouve qu’un joueur extérieur installe le jeu, finit une partie dans chaque mode, sauvegarde, reprend et quitte, sans plantage ni partie perdue.
 
-Le sprint qui livre les décisions bloquantes est [CHESS-B24](sprints/CHESS-B24.md).
+Le sprint qui livre les décisions bloquantes est [CHESS-B24](sprints/CHESS-B24.md). La couverture automatisée (Unit / E2E / Manuel) est [Matrice de tests](test-matrix.md) ([CHESS-B31](sprints/CHESS-B31.md)).
 
 Cette page dit quoi tester et dans quel ordre. Les comportements attendus restent dans leur page : [Shell](shell-client.md), [Fin de partie](fin-partie.md), [Survol](survol.md), [Ambiances](ambiances.md), [Persistance](persistance.md), [Multijoueur](multijoueur.md), [Coach](coach-ia.md), [Profil graphique](profil-graphismes.md), [Langues](i18n.md).
 
@@ -14,8 +14,8 @@ Entrée en campagne :
 
 - `pnpm test`, `pnpm check` et `pnpm run docs` passent.
 - L’installateur NSIS vient d’une branche `release/X.Y.Z`, avec `docs/releases/X.Y.Z.md`. Voir [Version](semver.md).
-- Le build web (`pnpm build:web`) est publié sur Vercel par la CI sur `main` et `release/*`. Voir [Compiler](build.md).
-- Le smoke test passe sur deux machines au moins.
+- Le build web (`pnpm build:web`) est publié sur Vercel. Cible dual-canal [CHESS-B31](sprints/CHESS-B31.md) : `chessmaster.w3dts.com` (`main`) / `beta.chessmaster.w3dts.com` (`develop`). Voir [Compiler](build.md).
+- Le smoke test passe sur deux machines au moins. La part automatisable est dans [Matrice de tests](test-matrix.md).
 
 Sortie de l’alpha :
 
