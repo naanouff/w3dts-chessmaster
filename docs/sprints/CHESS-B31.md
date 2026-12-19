@@ -18,20 +18,17 @@ Branche : `feature/chess-b31-domains-tests` depuis `develop`.
 | Matériaux | Runtime **Khronos** metallic-roughness (`CORE_PBR_KHR_FLAGS`, `PBRGraph`) ; pas de migration OpenPBR côté jeu |
 | E2E | Playwright contre `out/renderer` ; `?e2eShell=1` saute WebGPU en CI |
 
-## CHESS-B31a — Domaines Vercel + Cloudflare
+## CHESS-B31a — Domaines Vercel + Cloudflare ✅
 
-Ops (dashboard), projet `w3dts-chessmaster`.
+Ops, projet `w3dts-chessmaster` (`prj_iwZRNTDcsRjHftHKURGcyJfASboS`).
 
 Fait :
 
 - Homepage GitHub → `https://chessmaster.w3dts.com`.
-- Ligne ChessMaster + section DNS dans `w3dts` `documentation/ops/deployment-cloudflare.md`.
-
-Reste humain (dashboard) :
-
-- Production Branch = `main`.
-- `chessmaster.w3dts.com` en Production ; `beta.chessmaster.w3dts.com` → `develop`.
-- Cloudflare CNAME `chessmaster` / `beta.chessmaster` (DNS only) ; smoke HTTPS.
+- Production Branch = **`main`** ; `outputDirectory` = `out/renderer`.
+- Domaines Vercel : `chessmaster.w3dts.com` (Production) ; `beta.chessmaster.w3dts.com` → **`develop`**.
+- CNAME Cloudflare DNS only → `c6f0391a53aa5671.vercel-dns-016.com` ; verify + HTTPS 200.
+- Doc ops `w3dts` `documentation/ops/deployment-cloudflare.md`.
 
 ## CHESS-B31b — CI alignée studio/player ✅
 
