@@ -25,7 +25,7 @@ La règle [`.cursor/rules/docs-min.mdc`](../.cursor/rules/docs-min.mdc) renvoie 
 - [Profil graphique](profil-graphismes.md)
 - [Ombres](ombres.md)
 - [Upscale](upscale.md)
-- [Plan QA de l’alpha](qa-alpha.md)
+- [Plan QA de l’alpha](qa-alpha.md) — dont [PT-008](qa-alpha.md#pt-008--roque-refusé-au-dépôt) (roque), sprint [CHESS-B32](sprints/CHESS-B32.md)
 - [Matrice de tests](test-matrix.md) — Unit / E2E / Manuel, sprint [CHESS-B31](sprints/CHESS-B31.md)
 - [Suite playtest](playtest-suite.md) — PT-004 à PT-007, sprint [CHESS-B29](sprints/CHESS-B29.md)
 

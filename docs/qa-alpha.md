@@ -163,7 +163,7 @@ Si l’entrée Graphiques n’apparaît pas, le panneau NVIDIA → Gérer les pa
 
 Journal des signaux pendant la campagne. Une entrée par signal. Statuts : `ouvert`, `repro`, `non-repro`, `corrigé`. Gravité : P1–P3 comme plus haut.
 
-Correctifs découpés dans [CHESS-B28](sprints/CHESS-B28.md) (PT-001 à PT-003) et [CHESS-B29](sprints/CHESS-B29.md) (PT-004 à PT-007). L’évaluation de la suite est [playtest-suite.md](playtest-suite.md).
+Correctifs découpés dans [CHESS-B28](sprints/CHESS-B28.md) (PT-001 à PT-003), [CHESS-B29](sprints/CHESS-B29.md) (PT-004 à PT-007) et [CHESS-B32](sprints/CHESS-B32.md) (PT-008). L’évaluation de la suite B29 est [playtest-suite.md](playtest-suite.md).
 
 ### PT-001 — Double pas du pion
 
@@ -255,3 +255,16 @@ Tranche A livrée (Analyser en fin de partie). Scrubber B et archive hors sprint
 | Ticket | [B29b](sprints/CHESS-B29.md#chess-b29b--upscale-moins-flou) |
 
 Cause attendue : upsample spatial + FXAA avant affûtage. Correctif : affûtage 0,85 hors Sans. Voir [Upscale](upscale.md) et [Suite playtest](playtest-suite.md#pt-007--upscale-flou).
+
+### PT-008 — Roque refusé au dépôt
+
+| | |
+| --- | --- |
+| Date | 2026-12-19 |
+| Signal | Impossible de roquer : le dépôt est refusé (déplacement non autorisé) alors que le chemin et les droits sont OK |
+| Mode | Partie (saisie roi vers g/c ou vers la tour) |
+| Gravité | P1 |
+| Statut | `corrigé` |
+| Ticket | [B32](sprints/CHESS-B32.md) |
+
+Cause : chessops encode le roque en roi→case de la tour ; `legalSquares` ne surlignait que g/c. Le joueur vise la tour → survol / dépôt hors cible → `tryMove` échoue. Correctif : `legalSquares` expose g/c **et** la case tour. `tryMove` inchangé.

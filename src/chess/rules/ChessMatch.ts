@@ -163,10 +163,11 @@ export class ChessMatch {
     if (!piece || piece.color !== this.position.turn) return [];
     const names = new Set<ChessSquareName>();
     for (const to of this.position.dests(sq)) {
-      // chessops lists king→rook for castling; the table only highlights the king landing square.
+      // chessops lists king→rook; expose both the rook square and the king landing for drops.
       if (piece.role === 'king') {
         const side = castlingSide(this.position, { from: sq, to });
         if (side) {
+          names.add(asSquareName(to));
           names.add(asSquareName(kingCastlesTo(piece.color, side)));
           continue;
         }
