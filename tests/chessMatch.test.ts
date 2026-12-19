@@ -43,7 +43,10 @@ describe('ChessMatch', () => {
 
   it('castles when rights and path are clear', () => {
     const match = ChessMatch.fromFen('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1');
-    expect(match.legalSquares('e1')).toEqual(expect.arrayContaining(['g1', 'c1']));
+    // Highlights must include king landings and rook squares (chessops encoding).
+    expect(match.legalSquares('e1')).toEqual(
+      expect.arrayContaining(['g1', 'h1', 'c1', 'a1'])
+    );
     const kingside = match.tryMove('e1', 'g1');
     expect(kingside.ok).toBe(true);
     if (kingside.ok) {
@@ -56,9 +59,9 @@ describe('ChessMatch', () => {
   it('normalizes king-to-rook castling so the rook is not captured', () => {
     // chessops accepts e8→h8 as O-O (960-style). The host must land on g8 and move the rook.
     const black = ChessMatch.fromFen('r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1');
-    expect(black.legalSquares('e8')).toEqual(expect.arrayContaining(['g8', 'c8']));
-    expect(black.legalSquares('e8')).not.toContain('h8');
-    expect(black.legalSquares('e8')).not.toContain('a8');
+    expect(black.legalSquares('e8')).toEqual(
+      expect.arrayContaining(['g8', 'h8', 'c8', 'a8'])
+    );
     const byRook = black.tryMove('e8', 'h8');
     expect(byRook.ok).toBe(true);
     if (byRook.ok) {
@@ -79,6 +82,55 @@ describe('ChessMatch', () => {
       expect(whiteByRook.capturedSquare).toBeNull();
       expect(whiteByRook.castle).toEqual({ rookFrom: 'h1', rookTo: 'f1' });
     }
+  });
+
+  it('castles kingside after developing from the starting position', () => {
+    const match = ChessMatch.starting();
+    for (const [from, to] of [
+      ['e2', 'e4'],
+      ['e7', 'e5'],
+      ['g1', 'f3'],
+      ['b8', 'c6'],
+      ['f1', 'c4'],
+      ['g8', 'f6'],
+    ] as const) {
+      expect(match.tryMove(from, to).ok).toBe(true);
+    }
+    expect(match.legalSquares('e1')).toEqual(expect.arrayContaining(['g1', 'h1']));
+    const byLanding = ChessMatch.fromFen(match.fen()).tryMove('e1', 'g1');
+    expect(byLanding.ok).toBe(true);
+    if (byLanding.ok) {
+      expect(byLanding.san.replace(/[+#]$/, '')).toBe('O-O');
+      expect(byLanding.castle).toEqual({ rookFrom: 'h1', rookTo: 'f1' });
+    }
+    const byRook = match.tryMove('e1', 'h1');
+    expect(byRook.ok).toBe(true);
+    if (byRook.ok) {
+      expect(byRook.to).toBe('g1');
+      expect(byRook.san.replace(/[+#]$/, '')).toBe('O-O');
+      expect(byRook.castle).toEqual({ rookFrom: 'h1', rookTo: 'f1' });
+    }
+    expect(match.pieceAt('g1')?.role).toBe('king');
+    expect(match.pieceAt('f1')?.role).toBe('rook');
+  });
+
+  it('castles queenside via king landing or rook square', () => {
+    const match = ChessMatch.fromFen('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1');
+    const byLanding = ChessMatch.fromFen(match.fen()).tryMove('e1', 'c1');
+    expect(byLanding.ok).toBe(true);
+    if (byLanding.ok) {
+      expect(byLanding.san.replace(/[+#]$/, '')).toBe('O-O-O');
+      expect(byLanding.castle).toEqual({ rookFrom: 'a1', rookTo: 'd1' });
+    }
+    const byRook = match.tryMove('e1', 'a1');
+    expect(byRook.ok).toBe(true);
+    if (byRook.ok) {
+      expect(byRook.to).toBe('c1');
+      expect(byRook.san.replace(/[+#]$/, '')).toBe('O-O-O');
+      expect(byRook.castle).toEqual({ rookFrom: 'a1', rookTo: 'd1' });
+    }
+    expect(match.pieceAt('c1')?.role).toBe('king');
+    expect(match.pieceAt('d1')?.role).toBe('rook');
   });
 
   it('auto-promotes pawns to queen', () => {

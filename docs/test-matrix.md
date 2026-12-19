@@ -13,6 +13,7 @@ Légende : ✅ en place · — hors automatisation cette campagne.
 | Comportement | Unit | E2E | Manuel |
 | --- | --- | --- | --- |
 | Légalité coups, roques, captures, promotion auto dame | ✅ | — | — |
+| Roque : surbrillance g/c **et** case tour (dépôt) | ✅ [B32](sprints/CHESS-B32.md) | — | ✅ |
 | Prise en passant, échec double, pat, mat, roque à travers échec | ✅ | — | — |
 | Pendule, drapeau, gel pause | ✅ | — | — |
 | Matériel insuffisant, nulle CPU | ✅ | — | — |
