@@ -2,7 +2,7 @@
 
 Une seule version : le champ `version` de [`package.json`](../package.json). Elle vaut aujourd’hui `0.2.4`. Electron l’affiche avec `app.getVersion()`. L’installateur NSIS porte le même numéro dans son nom de fichier. Pas de second fichier. electron-builder ne publie pas : un publish pendant le build a déjà fait échouer l’envoi de l’exe.
 
-La livraison `0.2.3` est taguée `v0.2.3` sur `main`, avec la note [docs/releases/0.2.3.md](releases/0.2.3.md). `develop` est passé à `0.2.4`.
+La note À propos de cette livraison est [docs/releases/0.2.4.md](releases/0.2.4.md). La précédente sur `main` est `v0.2.3` ([0.2.3.md](releases/0.2.3.md)).
 
 ## Numéro
 
